@@ -209,4 +209,10 @@ Toda API HTTP deve seguir o padrão **REST** com as seguintes convenções:
 
 ---
 
+## Seção 11 - Design System
+
+O design system da aplicação deve sempre considerar os direcionamentos do arquivo [documentos\definicoes\DESIGN_SYSTEM.md]
+
+---
+
 *Última atualização: 2026-03-18*

@@ -3,6 +3,8 @@
 **Início (o usuário deve editar apenas aqui):**
 1) **Documento técnico modelo:**  
 [documento-tecnico.md](documentos/templates/documento-tecnico.md)
+2) **Documento de referência:**
+documentos\definicoes\SYSTEM_RULES.md
 
 5) **Checklist de modificações sugeridas pelo desenvolvedor (obrigatório):**
    > Este checklist é preenchido **pelo desenvolvedor** para orientar a IA.  
@@ -60,6 +62,7 @@ Nunca altere a estrutura do modelo, mesmo que o documento de referência traga d
 **3. Fonte de dados**
 - Use somente a **Documentação de referência (2)** para preencher o conteúdo.
 - Caso surjam dúvidas (ex.: nova entidade, endpoint, payload), **pergunte antes de inventar dados**.
+- Sempre considere as instruções do arquivo [documentos/definicoes/SYSTEM_RULES.md]
 
 **4. Interatividade para Clareza (Obrigatório)**
 - Sempre que faltar informação, faça uma pergunta objetiva ao desenvolvedor.  
@@ -81,6 +84,7 @@ Nunca altere a estrutura do modelo, mesmo que o documento de referência traga d
 **7. Finalização**
 - Continue gerando até que toda a documentação de negócio tenha sido convertida em documentação técnica completa.
 - Cada documento deve ser **independente**, mas consistente com os demais.
+-Cada documento deve ser salvo em [documentos/tecnicos/] com o mesmo nome do arquivo de negócio, mas com sufixo -tech.md. Ex: AUTHENTICATION-USER-ONBOARDING-google-sso-signin-tech.md.
 
 ---
 
