@@ -1,6 +1,5 @@
 // Knowledge Map — Prisma Schema
-// Phase 0: Base schema (no domain models yet)
-// Domain models will be added per phase via migrations
+// Phase 2: rules configuration tables
 
 generator client {
   provider = "prisma-client-js"
@@ -9,4 +8,100 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  googleId  String    @unique @map("google_id")
+  email     String    @unique
+  name      String
+  picture   String
+  profile   String    @default("Frontline")
+  team      String[]  @default([])
+  type      String[]  @default([])
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("users")
+}
+
+model WeightOption {
+  id    Int    @id // 0, 1, 2, 3 — fixos
+  label String
+
+  healthRanges          HealthRange[]
+  categoryItemPresales  CategoryItem[] @relation("presales")
+  categoryItemPostsales CategoryItem[] @relation("postsales")
+
+  @@map("weight_options")
+}
+
+model KnowledgeLevelOption {
+  id    Int
+  type  String // 'tech' | 'business'
+  label String
+
+  @@id([id, type])
+  @@map("knowledge_level_options")
+}
+
+model SystemSetting {
+  key   String @id
+  value String
+
+  @@map("system_settings")
+}
+
+model HealthRange {
+  weightId   Int     @map("weight_id")
+  level      String  // 'on_track' | 'warning' | 'critical'
+  minPercent Int?    @map("min_percent")
+  maxPercent Int?    @map("max_percent")
+
+  weight WeightOption @relation(fields: [weightId], references: [id])
+
+  @@id([weightId, level])
+  @@map("health_ranges")
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  type      String    // 'tech' | 'business'
+  team      String[]  // ['Pre-Sales', 'Post-Sales']
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt      @map("updated_at")
+  deletedAt DateTime?                 @map("deleted_at")
+
+  items CategoryItem[]
+
+  @@map("categories")
+}
+
+model Item {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt      @map("updated_at")
+  deletedAt DateTime?                 @map("deleted_at")
+
+  categoryItems CategoryItem[]
+
+  @@map("items")
+}
+
+model CategoryItem {
+  categoryId        String @map("category_id")
+  itemId            String @map("item_id")
+  weightPresalesId  Int    @map("weight_presales_id")
+  weightPostsalesId Int    @map("weight_postsales_id")
+
+  category        Category     @relation(fields: [categoryId], references: [id])
+  item            Item         @relation(fields: [itemId], references: [id])
+  weightPresales  WeightOption @relation("presales",  fields: [weightPresalesId],  references: [id])
+  weightPostsales WeightOption @relation("postsales", fields: [weightPostsalesId], references: [id])
+
+  @@id([categoryId, itemId])
+  @@map("category_items")
 }

@@ -232,6 +232,17 @@ Sistema baseado em múltiplos de **4px** (padrão Tailwind).
 - Placeholder: `--color-text-secondary`
 - Ícone de calendário/chevron: `--color-text-secondary`, 16px
 
+### 7.5.1 Dropdown / Popover de Opções
+
+Container flutuante que aparece ao abrir um Select, MultiSelect ou Combobox:
+
+- **Fundo: `--color-bg-card` com opacidade 100%** — nunca usar `bg-popover` (token Radix) diretamente, pois pode resultar em fundo transparente dependendo da configuração do tema; isso se aplica tanto ao `SelectContent` (`ui/select.tsx`) quanto a qualquer popover/dropdown customizado
+- Borda: `--color-border`
+- Sombra: `shadow-md`
+- Radius: `radius-md`
+- z-index: `z-50` (Tailwind) para sobrepor qualquer conteúdo abaixo
+- Posicionamento: `absolute`, `mt-1` abaixo do trigger
+
 ### 7.6 Banner de Alerta / Info
 
 ```

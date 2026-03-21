@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary:           #1E2A4A;
+    --color-primary-hover:     #16213A;
+    --color-primary-fg:        #FFFFFF;
+    --color-bg-page:           #F0F2F5;
+    --color-bg-card:           #FFFFFF;
+    --color-bg-sidebar:        #FFFFFF;
+    --color-bg-sidebar-active: #1E2A4A;
+    --color-bg-input:          #FFFFFF;
+    --color-text-primary:      #1A1F36;
+    --color-text-secondary:    #6B7280;
+    --color-text-disabled:     #D1D5DB;
+    --color-border:            #E5E7EB;
+    --color-border-focus:      #1E2A4A;
+    --color-success:           #10B981;
+    --color-warning:           #F59E0B;
+    --color-danger:            #EF4444;
+    --color-info:              #4A90D9;
+  }
+
+  .dark {
+    --color-primary:           #4A7FD4;
+    --color-primary-hover:     #5A8FE4;
+    --color-bg-page:           #0F1117;
+    --color-bg-card:           #1A1F2E;
+    --color-bg-sidebar:        #141824;
+    --color-bg-sidebar-active: #1E2A4A;
+    --color-bg-input:          #1E2535;
+    --color-text-primary:      #E8EAF0;
+    --color-text-secondary:    #9CA3AF;
+    --color-text-disabled:     #374151;
+    --color-border:            #2D3748;
+    --color-border-focus:      #4A7FD4;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="link"] {
+    cursor: pointer;
+  }
+
+  button:hover:not(:disabled),
+  a:hover {
+    opacity: 0.85;
+    transition: opacity 150ms ease, filter 150ms ease;
+  }
+}

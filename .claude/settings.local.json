@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(gh auth:*)"
+      "Skill(update-config)",
+      "Skill(update-config:*)"
     ]
   }
 }

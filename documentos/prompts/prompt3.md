@@ -1,10 +1,8 @@
 ## Prompt-003 — Criar o Código
 
 **Início (o usuário deve editar apenas aqui):**
-1) **Documentação de Negócios:**  
-[01-microservico-xpto-negocio.md](documentos/US-1483686/01-microservico-xpto-negocio.md)
-1) **Documentação Técnica:**  
-[02-microservico-xpto-tecnico.md](documentos/US-1483686/02-microservico-xpto-tecnico.md)
+1) **Documentação de Referência:**  
+[CODING-ORDER.md](documentos\definicoes\CODING-ORDER.md)
 ---
 
 **Contexto:**  
@@ -13,14 +11,12 @@ Com base exclusivamente nos documentos acima, sua missão é **gerar ou modifica
 
 **Tarefa:**
 1. **Análise dos Documentos**
-    - **Documentação de Negócios (1):**  
+    - **Documentação de Referência (1):**  
+      A documentação referencia a ordem e agrupamento de especificações de negócio e técnica por feature.
       Extraia os principais casos de uso, objetivos de negócio e restrições funcionais.  
       Use esses dados como base para orientar o design da solução.
-
-    - **Documentação Técnica (2):**  
-      Siga a estrutura definida e utilize as técnicas recomendadas para otimização, padronização e boas práticas.  
+      Siga a estrutura definida e utilize as técnicas recomendadas para otimização, padronização e boas práticas. 
       Não modifique a estrutura, apenas preencha com a lógica de código necessária.
-
 
 2. **Geração de Código**
     - Desenvolva ou modifique o código usando os insights obtidos nos documentos (1, 2).
