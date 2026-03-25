@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 export function HealthRangesForm() {
   const { data: ranges, isLoading: rangesLoading } = useHealthRanges();
   const { data: weights } = useWeights();
-  const { mutate, isPending, isSuccess, isError, error } = useUpdateHealthRanges();
+  const { mutate, isPending, isSuccess, isError, error, reset } = useUpdateHealthRanges();
 
   const [local, setLocal] = useState<HealthRangesGroup[]>([]);
 
@@ -22,6 +22,7 @@ export function HealthRangesForm() {
   }
 
   function updateMin(weightId: number, field: 'onTrack' | 'warning', value: string) {
+    reset();
     const num = parseInt(value, 10);
     setLocal((prev) =>
       prev.map((g) =>
@@ -98,7 +99,7 @@ export function HealthRangesForm() {
           Saved successfully.
         </p>
       )}
-      <Button onClick={() => mutate(local)} disabled={isPending}>
+      <Button onClick={() => mutate(local)} disabled={isPending || local.length === 0}>
         {isPending ? 'Saving…' : 'Save'}
       </Button>
     </div>

@@ -58,7 +58,7 @@ export function CoverageThresholdForm() {
           <span className="w-24 text-sm" style={{ color: 'var(--color-text-secondary)' }}>
             Tech
           </span>
-          <Select value={techId} onValueChange={setTechId}>
+          <Select value={techId} onValueChange={(v) => { setSaved(false); setSaveError(null); setTechId(v); }}>
             <SelectTrigger className="w-56">
               <SelectValue placeholder="Select level…" />
             </SelectTrigger>
@@ -75,7 +75,7 @@ export function CoverageThresholdForm() {
           <span className="w-24 text-sm" style={{ color: 'var(--color-text-secondary)' }}>
             Business
           </span>
-          <Select value={businessId} onValueChange={setBusinessId}>
+          <Select value={businessId} onValueChange={(v) => { setSaved(false); setSaveError(null); setBusinessId(v); }}>
             <SelectTrigger className="w-56">
               <SelectValue placeholder="Select level…" />
             </SelectTrigger>

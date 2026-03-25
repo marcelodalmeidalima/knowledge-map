@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 
 export function WeightLabelsForm() {
   const { data: weights, isLoading } = useWeights();
-  const { mutate, isPending, isSuccess, isError, error } = useUpdateWeights();
+  const { mutate, isPending, isSuccess, isError, error, reset } = useUpdateWeights();
   const [labels, setLabels] = useState<{ id: number; label: string }[]>([]);
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -40,11 +40,12 @@ export function WeightLabelsForm() {
             </span>
             <Input
               value={w.label}
-              onChange={(e) =>
+              onChange={(e) => {
+                reset();
                 setLabels((prev) =>
                   prev.map((item) => (item.id === w.id ? { ...item, label: e.target.value } : item)),
-                )
-              }
+                );
+              }}
               className="max-w-xs"
             />
           </div>

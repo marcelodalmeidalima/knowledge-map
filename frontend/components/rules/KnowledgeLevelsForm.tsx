@@ -25,6 +25,7 @@ export function KnowledgeLevelsForm({ type }: Props) {
   const [newLabel, setNewLabel] = useState('');
   const [editLabels, setEditLabels] = useState<Record<number, string>>({});
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
 
   function getLabelFor(id: number, fallback: string): string {
     return editLabels[id] !== undefined ? editLabels[id] : fallback;
@@ -33,6 +34,7 @@ export function KnowledgeLevelsForm({ type }: Props) {
   function handleBlurUpdate(id: number, originalLabel: string) {
     const label = getLabelFor(id, originalLabel);
     if (label === originalLabel || label.trim() === '') return;
+    setUpdateError(null);
     updateMutation.mutate({ id, label }, {
       onSuccess: () =>
         setEditLabels((prev) => {
@@ -40,6 +42,7 @@ export function KnowledgeLevelsForm({ type }: Props) {
           delete next[id];
           return next;
         }),
+      onError: (err) => setUpdateError((err as Error)?.message ?? 'Update failed.'),
     });
   }
 
@@ -88,6 +91,11 @@ export function KnowledgeLevelsForm({ type }: Props) {
           </div>
         ))}
       </div>
+      {updateError && (
+        <p className="text-sm" style={{ color: 'var(--color-danger)' }}>
+          {updateError}
+        </p>
+      )}
       {deleteError && (
         <p className="text-sm" style={{ color: 'var(--color-danger)' }}>
           {deleteError}
