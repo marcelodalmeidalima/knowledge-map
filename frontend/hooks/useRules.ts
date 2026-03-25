@@ -19,8 +19,10 @@ export function useUpdateWeights() {
   const { data: session } = useSession();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (weights: rulesApi.WeightOption[]) =>
-      rulesApi.updateWeights(session!.accessToken, weights),
+    mutationFn: (weights: rulesApi.WeightOption[]) => {
+      if (!session) return Promise.reject(new Error('Not authenticated'));
+      return rulesApi.updateWeights(session.accessToken, weights);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rules', 'weights'] }),
   });
 }
@@ -40,8 +42,10 @@ export function useAddKnowledgeLevel(type: 'tech' | 'business') {
   const { data: session } = useSession();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (label: string) =>
-      rulesApi.addKnowledgeLevel(session!.accessToken, type, label),
+    mutationFn: (label: string) => {
+      if (!session) return Promise.reject(new Error('Not authenticated'));
+      return rulesApi.addKnowledgeLevel(session.accessToken, type, label);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rules', 'knowledge-levels', type] }),
   });
 }
@@ -50,8 +54,10 @@ export function useUpdateKnowledgeLevel(type: 'tech' | 'business') {
   const { data: session } = useSession();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, label }: { id: number; label: string }) =>
-      rulesApi.updateKnowledgeLevel(session!.accessToken, type, id, label),
+    mutationFn: ({ id, label }: { id: number; label: string }) => {
+      if (!session) return Promise.reject(new Error('Not authenticated'));
+      return rulesApi.updateKnowledgeLevel(session.accessToken, type, id, label);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rules', 'knowledge-levels', type] }),
   });
 }
@@ -60,8 +66,10 @@ export function useDeleteKnowledgeLevel(type: 'tech' | 'business') {
   const { data: session } = useSession();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) =>
-      rulesApi.deleteKnowledgeLevel(session!.accessToken, type, id),
+    mutationFn: (id: number) => {
+      if (!session) return Promise.reject(new Error('Not authenticated'));
+      return rulesApi.deleteKnowledgeLevel(session.accessToken, type, id);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rules', 'knowledge-levels', type] }),
   });
 }
@@ -81,8 +89,10 @@ export function useUpdateThreshold(type: 'tech' | 'business') {
   const { data: session } = useSession();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (knowledgeLevelId: number) =>
-      rulesApi.updateThreshold(session!.accessToken, type, knowledgeLevelId),
+    mutationFn: (knowledgeLevelId: number) => {
+      if (!session) return Promise.reject(new Error('Not authenticated'));
+      return rulesApi.updateThreshold(session.accessToken, type, knowledgeLevelId);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rules', 'thresholds', type] }),
   });
 }
@@ -102,8 +112,10 @@ export function useUpdateHealthRanges() {
   const { data: session } = useSession();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (weights: rulesApi.HealthRangesGroup[]) =>
-      rulesApi.updateHealthRanges(session!.accessToken, weights),
+    mutationFn: (weights: rulesApi.HealthRangesGroup[]) => {
+      if (!session) return Promise.reject(new Error('Not authenticated'));
+      return rulesApi.updateHealthRanges(session.accessToken, weights);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rules', 'health-ranges'] }),
   });
 }
